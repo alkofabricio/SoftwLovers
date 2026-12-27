@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftwLovers watch faces</title>
+<meta name="claude:search" content="Landing page for SoftwLovers, a small studio specialized in Wear OS watch faces. Black AMOLED page with illustrated round smartwatches that show the live time, sections on the styles made, how each face is built and a contact. English and Portuguese switch. Like an app studio's home page or portfolio.">
+<meta name="description" content="SoftwLovers is a small studio specialized in Wear OS watch faces: analog, digital and retro designs with AMOLED black, readable complications and Watch Face Format.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f6;--soft:#a7a7b3;--line:#24242b;--card:#0c0c10;--acc:#ff3b4e;--acc2:#4fa3ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:6px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{margin-right:auto;display:block}
+.brand img{height:34px;width:auto}
+.links{display:flex;gap:18px;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:34px;display:grid;place-items:center;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#000}
+@media(max-width:680px){.links{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;min-height:min(80vh,700px)}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:700;letter-spacing:-.02em}
+.hero p{color:var(--soft);font-size:18px;max-width:34em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--ink);color:#000}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #3a3a44}
+.stage{position:relative;width:100%;max-width:600px;aspect-ratio:1.2;justify-self:center}
+.stage::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(79,163,255,.2),rgba(255,59,78,.1) 60%,transparent)}
+.stage .watch{position:absolute}
+.stage .w1{width:52%;left:24%;top:4%;z-index:2}
+.stage .w2{width:38%;left:0;top:46%}
+.stage .w3{width:38%;right:0;top:42%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:440px}}
+
+/* watch: always a circle */
+.watch{aspect-ratio:1;border-radius:50%;padding:5.5%;background:linear-gradient(150deg,#3d3d46,#121216 45%,#28282f);box-shadow:0 24px 50px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.watch svg{width:100%;height:100%;border-radius:50%;background:#000}
+
+.head{margin-bottom:32px}
+.head h2{font-size:clamp(30px,3.8vw,44px);font-weight:600}
+.head p{color:var(--soft);margin:12px 0 0;max-width:42em}
+
+/* styles */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.card .watch{width:min(72%,220px);margin:0 auto 22px}
+.card h3{font-size:20px;font-weight:600}
+.card p{color:var(--soft);margin:8px 0 0;font-size:15px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--line)}
+.steps li{padding:26px 22px 8px 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-2px;left:0;width:44px;height:3px;background:var(--acc)}
+.steps b{display:block;font:600 19px Sora,sans-serif;margin-bottom:6px}
+.steps span{color:var(--soft);font-size:15px}
+
+/* promise band */
+.promise{background:#0b0b0f;border-block:1px solid var(--line)}
+.promise .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px}
+.promise strong{display:block;font:700 clamp(26px,3vw,34px) Sora,sans-serif;margin-bottom:6px}
+.promise strong em{font-style:normal;color:var(--acc)}
+.promise span{color:var(--soft);font-size:15px}
+
+/* about/contact */
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.about h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;margin-bottom:16px}
+.about p{color:var(--soft);max-width:36em}
+.mail{display:block;font:600 clamp(17px,2.3vw,23px) Sora,sans-serif;overflow-wrap:anywhere;margin:6px 0 14px;text-decoration:none;color:var(--ink)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{height:28px;width:auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="SoftwLovers" width="112" height="34"></a>
+    <div class="links">
+      <a href="#styles" data-i="navStyles">What we make</a>
+      <a href="#how" data-i="navHow">How we work</a>
+      <a href="#contact" data-i="navContact">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-en" aria-pressed="true">EN</button>
+      <button id="l-pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-i="heroTitle">We design watch faces for Wear OS.</h1>
+      <p data-i="heroText">SoftwLovers is a small studio specialized in smartwatch faces: analog, digital and retro designs with true AMOLED black and complications you can read at a glance.</p>
+      <div class="cta">
+        <a class="btn" href="#styles" data-i="heroBtn">See what we make</a>
+        <a class="btn ghost" href="#contact" data-i="heroBtn2">Get in touch</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="watch w2"><svg viewBox="0 0 200 200" data-face="digital"></svg></div>
+      <div class="watch w1"><svg viewBox="0 0 200 200" data-face="analog"></svg></div>
+      <div class="watch w3"><svg viewBox="0 0 200 200" data-face="pixel"></svg></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="styles">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="stylesTitle">What we make</h2>
+      <p data-i="stylesText">Every face is drawn from scratch for round Wear OS screens. The examples below are illustrations of the styles we work in.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="watch"><svg viewBox="0 0 200 200" data-face="analog" role="img" aria-label="Analog watch face illustration"></svg></div><h3 data-i="s1t">Analog classics</h3><p data-i="s1d">Clean dials, real hands and fine markers, with a light or pure black background.</p></article>
+      <article class="card"><div class="watch"><svg viewBox="0 0 200 200" data-face="digital" role="img" aria-label="Digital watch face illustration"></svg></div><h3 data-i="s2t">Digital and data</h3><p data-i="s2d">Big readable time with steps, heart rate, battery and more around it.</p></article>
+      <article class="card"><div class="watch"><svg viewBox="0 0 200 200" data-face="pixel" role="img" aria-label="Pixel art watch face illustration"></svg></div><h3 data-i="s3t">Retro and playful</h3><p data-i="s3d">Pixel art, games and doodles that turn checking the time into a small moment of fun.</p></article>
+      <article class="card"><div class="watch"><svg viewBox="0 0 200 200" data-face="aod" role="img" aria-label="Always-on watch face illustration"></svg></div><h3 data-i="s4t">Always-on ready</h3><p data-i="s4d">A calm dimmed mode that keeps the time visible and saves battery.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="promise band">
+  <div class="wrap">
+    <div><strong data-i="p1t">AMOLED <em>black</em></strong><span data-i="p1d">Pure black backgrounds, with a white option when it fits the design.</span></div>
+    <div><strong data-i="p2t">Readable</strong><span data-i="p2d">Large time and complication text that is never cut off.</span></div>
+    <div><strong data-i="p3t">Wear OS 4+</strong><span data-i="p3d">Built with Google's Watch Face Format.</span></div>
+    <div><strong data-i="p4t">EN · PT</strong><span data-i="p4d">Settings and store pages in English and Portuguese.</span></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2 data-i="howTitle">How we work</h2></div>
+    <ol class="steps">
+      <li><b data-i="h1t">Prototype</b><span data-i="h1d">Each idea starts as an interactive sketch, with colors, palettes and the dimmed mode.</span></li>
+      <li><b data-i="h2t">Build</b><span data-i="h2d">The approved design becomes a Watch Face Format face with editable complications.</span></li>
+      <li><b data-i="h3t">Test on the wrist</b><span data-i="h3d">We wear it on real watches and invite testers before launch.</span></li>
+      <li><b data-i="h4t">Publish and improve</b><span data-i="h4d">The face goes to Google Play and keeps getting updates from feedback.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2 data-i="aboutTitle">About SoftwLovers</h2>
+      <p data-i="aboutText">We are a small independent studio that loves software and the tiny screen on your wrist. Our first watch faces are coming soon to Google Play.</p>
+    </div>
+    <div id="contact">
+      <h2 data-i="contactTitle">Contact</h2>
+      <p data-i="contactText">Questions, ideas or a problem with a watch face? Write to us:</p>
+      <a class="mail" href="mailto:softwlovers.support@gmail.com">softwlovers.support@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:26px">
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:14px"><img src="img/logo.svg" alt="" width="92" height="28">© 2026</span>
+    <span data-i="footNote">Wear OS is a trademark of Google LLC.</span>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+ en:{navStyles:"What we make",navHow:"How we work",navContact:"Contact",
+  heroTitle:"We design watch faces for Wear OS.",
+  heroText:"SoftwLovers is a small studio specialized in smartwatch faces: analog, digital and retro designs with true AMOLED black and complications you can read at a glance.",
+  heroBtn:"See what we make",heroBtn2:"Get in touch",
+  stylesTitle:"What we make",stylesText:"Every face is drawn from scratch for round Wear OS screens. The examples below are illustrations of the styles we work in.",
+  s1t:"Analog classics",s1d:"Clean dials, real hands and fine markers, with a light or pure black background.",
+  s2t:"Digital and data",s2d:"Big readable time with steps, heart rate, battery and more around it.",
+  s3t:"Retro and playful",s3d:"Pixel art, games and doodles that turn checking the time into a small moment of fun.",
+  s4t:"Always-on ready",s4d:"A calm dimmed mode that keeps the time visible and saves battery.",
+  p1t:"AMOLED <em>black</em>",p1d:"Pure black backgrounds, with a white option when it fits the design.",
+  p2t:"Readable",p2d:"Large time and complication text that is never cut off.",
+  p3t:"Wear OS 4+",p3d:"Built with Google's Watch Face Format.",
+  p4t:"EN · PT",p4d:"Settings and store pages in English and Portuguese.",
+  howTitle:"How we work",
+  h1t:"Prototype",h1d:"Each idea starts as an interactive sketch, with colors, palettes and the dimmed mode.",
+  h2t:"Build",h2d:"The approved design becomes a Watch Face Format face with editable complications.",
+  h3t:"Test on the wrist",h3d:"We wear it on real watches and invite testers before launch.",
+  h4t:"Publish and improve",h4d:"The face goes to Google Play and keeps getting updates from feedback.",
+  aboutTitle:"About SoftwLovers",aboutText:"We are a small independent studio that loves software and the tiny screen on your wrist. Our first watch faces are coming soon to Google Play.",
+  contactTitle:"Contact",contactText:"Questions, ideas or a problem with a watch face? Write to us:",
+  footNote:"Wear OS is a trademark of Google LLC.",days:["SUN","MON","TUE","WED","THU","FRI","SAT"]},
+ pt:{navStyles:"O que fazemos",navHow:"Como trabalhamos",navContact:"Contato",
+  heroTitle:"Criamos mostradores para Wear OS.",
+  heroText:"A SoftwLovers é um pequeno estúdio especializado em mostradores de relógio inteligente: analógicos, digitais e retrô, com preto AMOLED de verdade e complicações fáceis de ler.",
+  heroBtn:"Ver o que fazemos",heroBtn2:"Fale com a gente",
+  stylesTitle:"O que fazemos",stylesText:"Cada mostrador é desenhado do zero para telas redondas de Wear OS. Os exemplos abaixo são ilustrações dos estilos em que trabalhamos.",
+  s1t:"Analógicos clássicos",s1d:"Mostradores limpos, ponteiros de verdade e marcas finas, em fundo claro ou preto puro.",
+  s2t:"Digitais e dados",s2d:"Hora grande e legível, com passos, batimentos, bateria e mais em volta.",
+  s3t:"Retrô e divertidos",s3d:"Pixel art, jogos e rabiscos que deixam a olhada na hora mais divertida.",
+  s4t:"Prontos para sempre ligado",s4d:"Um modo escurecido e calmo que mantém a hora visível e economiza bateria.",
+  p1t:"Preto <em>AMOLED</em>",p1d:"Fundo preto puro, com opção branca quando combina com o design.",
+  p2t:"Legível",p2d:"Hora e complicações com texto grande, que nunca fica cortado.",
+  p3t:"Wear OS 4+",p3d:"Feitos com o Watch Face Format do Google.",
+  p4t:"EN · PT",p4d:"Configurações e páginas da loja em inglês e português.",
+  howTitle:"Como trabalhamos",
+  h1t:"Protótipo",h1d:"Cada ideia começa como um esboço interativo, com cores, paletas e o modo escurecido.",
+  h2t:"Construção",h2d:"O design aprovado vira um mostrador em Watch Face Format, com complicações editáveis.",
+  h3t:"Teste no pulso",h3d:"Usamos em relógios de verdade e chamamos testadores antes do lançamento.",
+  h4t:"Publicar e melhorar",h4d:"O mostrador vai para a Google Play e segue recebendo atualizações com o retorno dos usuários.",
+  aboutTitle:"Sobre a SoftwLovers",aboutText:"Somos um pequeno estúdio independente que gosta de software e da telinha no seu pulso. Nossos primeiros mostradores chegam em breve à Google Play.",
+  contactTitle:"Contato",contactText:"Dúvidas, ideias ou algum problema com um mostrador? Escreva para nós:",
+  footNote:"Wear OS é uma marca do Google LLC.",days:["DOM","SEG","TER","QUA","QUI","SEX","SÁB"]}
+};
+let lang="en";
+const nl=(navigator.language||"").toLowerCase();
+try{const s=localStorage.getItem("swl-lang");lang=(s==="pt"||s==="en")?s:(nl.startsWith("pt")?"pt":"en")}catch(e){lang=nl.startsWith("pt")?"pt":"en"}
+
+const pad=n=>String(n).padStart(2,"0");
+const R=Math.PI/180;
+const pt=(a,r)=>[100+r*Math.sin(a*R),100-r*Math.cos(a*R)];
+const line=(a,r1,r2,w,c)=>{const[x1,y1]=pt(a,r1),[x2,y2]=pt(a,r2);return`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+const arc=(r,frac,c,w)=>{const L=2*Math.PI*r;return`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#1c1c22" stroke-width="${w}"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(L*frac).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 100 100)"/>`};
+const ring=(x,y,frac,c,label)=>{const r=13,L=2*Math.PI*r;return`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#22222a" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(L*frac).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#f4f4f6">${label}</text>`};
+
+// Generic illustrations; complication values are sample data
+const faces={
+ analog(d){
+  let s="";
+  for(let i=0;i<60;i++)s+=i%5?line(i*6,88,92,1,"#4a4a55"):line(i*6,80,92,3,"#f4f4f6");
+  const h=d.getHours()%12,m=d.getMinutes(),sec=d.getSeconds();
+  s+=`<text x="100" y="64" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#a7a7b3" letter-spacing="1">${T[lang].days[d.getDay()]} ${d.getDate()}</text>`;
+  s+=line(h*30+m*.5,-8,48,6,"#f4f4f6")+line(m*6+sec*.1,-10,70,4,"#f4f4f6")+line(sec*6,-16,78,1.6,"#ff3b4e");
+  return s+`<circle cx="100" cy="100" r="5" fill="#ff3b4e"/><circle cx="100" cy="100" r="2" fill="#000"/>`;
+ },
+ digital(d){
+  return arc(90,.62,"#4fa3ff",5)+
+  `<text x="100" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="46" font-weight="500" fill="#f4f4f6">${pad(d.getHours())}:${pad(d.getMinutes())}</text>`+
+  `<text x="100" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#a7a7b3">${T[lang].days[d.getDay()]} ${d.getDate()}</text>`+
+  ring(62,145,.84,"#3ddc97","8.4k")+ring(100,152,.72,"#ff3b4e","72")+ring(138,145,.87,"#4fa3ff","87%");
+ },
+ pixel(d){
+  const G=["111101101101111","010110010010111","111001111100111","111001111001111","101101111001001","111100111001111","111100111101111","111001001001001","111101111101111","111101111001111"];
+  const str=pad(d.getHours())+pad(d.getMinutes()),px=7;let s="";
+  const xs=[44,72,108,136];
+  [...str].forEach((ch,k)=>{const g=G[+ch];for(let i=0;i<15;i++)if(g[i]==="1")s+=`<rect x="${xs[k]+(i%3)*px}" y="${82+Math.floor(i/3)*px}" width="${px-1}" height="${px-1}" fill="#f4f4f6"/>`});
+  if(d.getSeconds()%2===0)s+=`<rect x="96" y="89" width="6" height="6" fill="#4fa3ff"/><rect x="96" y="103" width="6" height="6" fill="#4fa3ff"/>`;
+  const blob=["0011100","0111110","1101011","1111111","1010101"];
+  const bx=86+((d.getSeconds()%10)-5)*2;
+  blob.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="1")s+=`<rect x="${bx+x*4}" y="${40+y*4}" width="3.5" height="3.5" fill="#3ddc97"/>`}));
+  const ship=["0001000","0011100","1111111"];
+  ship.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="1")s+=`<rect x="${86+x*4}" y="${148+y*4}" width="3.5" height="3.5" fill="#ff3b4e"/>`}));
+  s+=`<rect x="99" y="${136-(d.getSeconds()%3)*14}" width="2" height="8" fill="#ffd166"/>`;
+  return s;
+ },
+ aod(d){
+  let s="";
+  for(let i=0;i<12;i++)s+=line(i*30,86,92,2,"#3a3a44");
+  const h=d.getHours()%12,m=d.getMinutes();
+  s+=line(h*30+m*.5,0,48,4,"#8a8a96")+line(m*6,0,70,2.5,"#8a8a96");
+  return s+`<circle cx="100" cy="100" r="3.5" fill="#000" stroke="#8a8a96" stroke-width="1.5"/>`;
+ }
+};
+const svgs=[...document.querySelectorAll("svg[data-face]")];
+function draw(){const d=new Date();svgs.forEach(el=>{el.innerHTML=faces[el.dataset.face](d)})}
+function render(){
+ const t=T[lang];
+ document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+ document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v!==undefined){if(v.includes("<em>"))el.innerHTML=v;else el.textContent=v}});
+ document.getElementById("l-en").setAttribute("aria-pressed",lang==="en");
+ document.getElementById("l-pt").setAttribute("aria-pressed",lang==="pt");
+ draw();
+}
+function setLang(l){lang=l;try{localStorage.setItem("swl-lang",l)}catch(e){}render()}
+document.getElementById("l-en").addEventListener("click",()=>setLang("en"));
+document.getElementById("l-pt").addEventListener("click",()=>setLang("pt"));
+render();
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+setInterval(draw,still?30000:1000);
+}
+</script>
+</body>
+</html>
